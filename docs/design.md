@@ -2,16 +2,33 @@
 
 Start with the [fictional console](../README.md#try-the-negotiation). The [deposit case study](console-deposit.md) traces a one-cent decision from payroll through the implementation and tests.
 
+## How a quote becomes a decision
+
+At $19,660 with 30% down and $8,000 available, the console passes its 15% margin check and still leaves the shop $678 short on payday. The estimator keeps **costs** and **cash payments** separate so the owner can tell which terms to change. For example, $864 of walnut already on the shelf counts toward the cost of this job. Charging it again on the cash timeline would overstate the deposit needed.
+
+| Stage | What happens to the console order |
+| --- | --- |
+| [Read the form](../src/App.tsx#L141-L176) | React keeps the owner’s edits visible. Only a valid estimate reaches the decision panel and counteroffer. |
+| [Prepare the trade](../src/woodworking.ts#L8-L13) | The woodworking rules price materials and labour, assign payment dates and check the hours available after the walnut arrives. |
+| [Evaluate the terms](../src/finance.ts#L74-L96) | The shared calculation checks the price against costs, builds a payment plan and compares the largest cash deficit with available funds. |
+| [Try a counteroffer](../src/negotiation.ts#L24-L68) | The same calculation runs with a different deposit. The panel can show **Yes** for the proposal while the current order still says **No**. |
+
+### Why share the financial rules?
+
+[Woodworking](../src/decision.ts) checks bench hours and finishing order. [Catering](../src/catering.ts#L122-L133) checks portions and kitchen capacity. Both supply [cost lines, obligations, delivery timing and check outcomes](../src/finance.ts#L5-L16). The financial calculation can therefore evaluate either trade without interpreting a board foot or a portion.
+
+A new trade still needs its own inputs, operating rules and tests. The [financial rules test](../src/finance.test.ts#L4-L32) uses a fictional job with two unnamed operations. When both pass, $1.50 in available funds is enough and $1.49 fails. Leave one operation unconfirmed and even $1.50 yields **Needs review**.
+
 ## One decision for the current entries
 
-React keeps editable text separate from the values used in a calculation. Each valid revision gives one job, its resources, terms and schedule evidence to local TypeScript functions. The estimate works after loading without a backend, a helper or a successful save.
+After the page loads, local TypeScript functions can evaluate the job without a server, a helper response or a successful save. The app distinguishes an invalid entry from an unanswered question.
 
 1. **Validate first.** An invalid edit keeps the entered text visible and shows an error. The current decision, cost, counteroffer and both preview payloads disappear. Helper actions are disabled. Try `24.0001` board feet or clear the required lead time. [Correct all errors](../tests/validity.browser.ts#L51-L77) to recalculate.
 2. **No** if any required check fails, even when another answer is unknown. A failure can come from the trade, margin, cash or the absence of any feasible day for required prepayment.
 3. **Needs review** if nothing fails and evidence is missing. A blank offer asks for a projected quote. Blank funds leave funding unconfirmed. Zero funds mean the owner cannot advance anything.
 4. **Yes** when all checks pass under the entered assumptions. The owner still has to verify stock, bookings, supplier terms and clearing dates. Two jobs could each pass against the same resources.
 
-[Woodworking](../src/decision.ts) and [catering](../src/catering.ts) produce their own checks, rounded costs and bills. The [shared financial decision](../src/finance.ts#L74-L96) prices the job, constructs receipts and obligations, evaluates funding and combines the results. A passing price alone cannot establish a Yes.
+Consider the $15,000 offer. The shop already knows it would lose money. Extending delivery to four weeks clears the confirmed hours, but the answer stays **No**. Raising the offer to $19,660 removes the known failure. The decision changes to **Needs review** until the owner confirms the schedule. [Compare the offers](../README.md#compare-five-offers) with the [expected checks](../tests/decisionCases.ts#L24-L30).
 
 ## Which hours can the owner use?
 
@@ -56,7 +73,15 @@ A missing day for a nonzero payment leaves the final peak and deposit advice una
 
 The [deposit trial](../src/negotiation.ts#L24-L63) checks whether moving cash forward can cover the gap while reducing the later receipt by the same amount. It retests the revised terms. A deficit before the deposit clears may require earlier payment. A deficit after the final receipt cannot be fixed by splitting the same price differently. The trial leaves the working entries intact.
 
+### When does a larger deposit help?
+
+At $19,660 with 30% down, the customer pays $5,898 upfront and $13,762 later. Moving $678 from the second receipt to the first gives the shop exactly enough cash on day 21. Both receipts still add up to $19,660. [The browser test](../tests/cash.browser.ts#L43-L67) checks that the original entries stay put until the owner changes them and that $6,575.99 still fails.
+
+Timing limits the proposal. With $7,000 available and a deposit due on day 1, supplier bills of $7,536 leave the shop $536 short **before** the deposit clears. Raising the amount alone cannot help. [Moving the deposit to day 0](console-deposit.md#what-if-the-deposit-arrives-later) changes which bills it can cover.
+
 ## Two optional previews
+
+The helper is a local simulation. Fixed examples let the owner inspect the exact input and repeat the same request. The helper cannot interpret a real enquiry. The owner can always choose a trade manually, and the financial decision never depends on a suggestion.
 
 [Trade topics](../src/disclosure.ts#L4-L18) come from fixed examples. The only categories are `furniture`, `food` and `ambiguous`. A mixed request supplies both trade categories. Unclear requests can prompt one question. An unsupported example supplies no topics. [A lunch example with 24 meals](../tests/suggestion.browser.ts#L70-L119) can suggest catering. The owner separately confirms replacing the form with the 60-portion template.
 
@@ -64,9 +89,13 @@ The [deposit trial](../src/negotiation.ts#L24-L63) checks whether moving cash fo
 
 Both previews start off. [Approval](../src/DisclosurePanel.tsx#L25-L74) belongs to one current input and one attempt. Changing the estimate clears any pending confirmation. Changing **Demo request** clears only the confirmation for **Suggest a trade**. Editing **Customer notes** leaves either confirmation open. A [failed explanation](../tests/disclosure.browser.ts#L324-L351) still appears in local activity and leaves manual estimation available. Reload clears activity and resets permissions. This simulation measures no real-world classification accuracy.
 
-## Which jobs count?
+## What happens when two tabs edit a saved job?
 
 [Explicit local saves](../src/SavedWork.tsx) use [IndexedDB](../src/localRecords.ts). Keep the installation’s storage identifier stable across upgrades. Reopening a stored estimate gives a historical snapshot and a working copy requiring fresh availability and funds. [Deleting settings](../tests/local.browser.ts#L16-L70) leaves copies inside estimates. Changing a URL path offers no storage isolation. Use a dedicated origin and profile. Losing access to storage can leave only unsaved estimation available.
+
+The app stores actual costs with their estimate so deleting an estimate removes both together. When saving an edit to actual costs, [one read/write transaction](../src/localRecords.ts#L59-L84) compares the stored estimate and prior costs with the versions the editor opened. If another tab changed the costs or deleted the job, the write fails. This protects the newer record even if a notification never arrives. [The two-tab test](../tests/actuals.browser.ts#L371-L395) checks both cases.
+
+## Which jobs count?
 
 Each estimate can have one editable set of actual costs. [Compare like costs](../src/actuals.ts) including consumed stock and overhead calculated on actual labour. Variance equals actual cost minus original cost. Divide by original cost for percentage variance unless it is zero. Use the device’s local calendar. A missing date means unfinished. A future completion cannot qualify.
 

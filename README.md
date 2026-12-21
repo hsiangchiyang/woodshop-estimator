@@ -1,40 +1,70 @@
-# Woodshop Estimator
+# Can your shop afford to take this job?
 
-A browser-based estimator for a small woodworking shop. Try a customer’s price and deadline, see which constraints fail, and decide what to ask for before taking the job.
+A customer offers **$19,660** for a walnut media console due in four weeks. You expect **$2,952.80 in profit**. Can you take 30% down and still make payroll?
 
-**The fictional $19,660 walnut console earns $2,952.80. Can you make payroll?** With 30% down and $8,000 available, you’re $678 short. Ask for **$6,576 on day 0** and keep the same price.
+**No.** In this fictional job, you pay suppliers on day 1 and the crew on day 21. The customer pays the balance on day 35. By payday you need $8,678 of your own money and have $8,000 available.
+
+**Ask for a $6,576 deposit when the customer accepts.** That moves $678 forward from the final payment and closes the gap without changing the price, deadline or profit.
+
+Woodshop Estimator runs in your browser. Try a price and deadline, check the work against the hours you have, and see which terms you could negotiate before committing.
+
+[Run locally](#run-the-app-and-checks) · [Try the negotiation](#try-the-negotiation) · [Compare five offers](#compare-five-offers) · [Follow the payments](docs/console-deposit.md) · [Explore the design](docs/design.md)
+
+![The counteroffer raises the deposit by $678 to $6,576. The shop advances a total of $8,000 by day 21 and collects $13,084 on day 35.](docs/deposit.png)
 
 ## Try the negotiation
 
-[Start the app](#run-the-app-and-checks). Allow 60–90 seconds once it opens. Enter numbers without commas or dollar signs.
+[Start the app](#run-the-app-and-checks). The sample opens on the customer’s first offer. Allow 60–90 seconds and enter amounts without commas or dollar signs.
 
-1. Start at **3 weeks** and **$15,000**. **No**. In **Job details**, change only **Delivery window** to **4 weeks**. Still **No**. You’d lose $1,707.20.
-2. Set **Client offer** to `19660`. **Needs review**. Keep four weeks.
-3. Under **Work after the walnut arrives**, enter **Usable bench hours** `120`, **Usable booth hours** `44`, then **Bench before booth** → **Yes**. At 40% down and $9,000 available, **Yes**.
-4. Keep the offer. In **Payment terms**, set **Available funds** to `8000` and **Deposit percentage** to `30`. **No**. Find the $678 gap under **Job funding**.
-5. Change **Deposit type** to **Fixed amount**. Leave **Deposit day** at `0`. Try **Deposit amount** `6575.99` (**No**, a cent short), then `6576` (**Yes**).
+1. **Check the deadline.** Start at **3 weeks** and **$15,000**. The decision is **No**. In **Job details**, change only **Delivery window** to **4 weeks**. Still **No**. You’d lose $1,707.20.
+2. **Raise the price.** Set **Client offer** to `19660`. The decision becomes **Needs review**. The shop has to confirm which hours it can use after the walnut arrives.
+3. **Confirm the work.** Under **Work after the walnut arrives**, enter **Usable bench hours** `120`, **Usable booth hours** `44`, then set **Bench before booth** to **Yes**. At 40% down with $9,000 available, the decision is **Yes**.
+4. **Find the gap.** Keep the offer. In **Payment terms**, set **Available funds** to `8000` and **Deposit percentage** to `30`. The decision returns to **No**. Compare **Price coverage** with **Job funding**. **Counteroffer** shows how to cover payroll and leaves your entries unchanged.
+5. **Test the minimum.** Change **Deposit type** to **Fixed amount**. Leave **Deposit day** at `0`. Try **Deposit amount** `6575.99` (**No**, a cent short), then `6576` (**Yes**).
 
-Which check blocked the profitable order? Why can the shop earn money and still run short before the client pays?
+Which check blocked the profitable order? [See how much the shop needs on payday](#test-a-larger-deposit).
 
 **Keyboard tip.** Use Tab, Shift+Tab and arrow keys. From the offer, Shift+Tab four times reaches usable bench hours. On a narrow screen, use **View decision** or press Tab to leave **Delivery window** before using Page Up. Page Up can change the selected deadline. Recheck the delivery window before reading the decision. **Check payment terms** jumps to the payment section.
+
+## Compare five offers
+
+Start from the original sample with **40% down on day 0** and **$9,000 available**. Reloading restores these terms and discards unsaved edits.
+
+Assume 120 usable bench hours followed by 27 usable booth hours for a three-week delivery or 44 for a four-week delivery. Each time you change the deadline, re-enter the hours and confirm the order. Changing only the price keeps that confirmation.
+
+| Delivery | Client offer | Decision | What matters |
+| --- | ---: | --- | --- |
+| 3 weeks | $15,000 | **No** | You lose $1,707.20, lack five booth hours and miss delivery by a day. |
+| 3 weeks | $19,660 | **No** | The price meets the margin target. You still need five more booth hours and one more day. |
+| 4 weeks | $15,000 | **No** | The schedule works. The offer is still below cost. |
+| 4 weeks | $19,660 | **Yes** | The shop can cover the $6,712 needed by payday. |
+| 4 weeks | Leave blank | **Yes**, projected | Quote **$19,656** to meet the 15% margin floor. The shop needs $6,713.60 by payday. |
 
 ## Why three weeks falls short
 
 The finishing booth has 27 free hours and the job needs 32. A **board foot** (bf) is the volume of a board 12 inches square and 1 inch thick. You have 24 of 80 board feet of walnut. The other 56 take 12 days to arrive on supplier credit. Allow 10 more days to build and finish. Day 22 misses a three-week deadline by one day.
 
-![Three weeks at $15,000. Funding is covered but the booth is five hours short, delivery is one day late and the offer loses $1,707.20.](docs/seeded-no.png)
-
 Four weeks leave 16 days after arrival. Count only usable hours after the shipment, with 96 hours of bench work finished by day 21 and 32 booth hours afterward by day 28. Schedule edits clear confirmations. Check your bookings and reserve the time yourself.
 
+<details>
+<summary>See the declined offer at three weeks and $15,000</summary>
+
+![Three weeks at $15,000. Funding is covered but the booth is five hours short, delivery is one day late and the offer loses $1,707.20.](docs/seeded-no.png)
+
+</details>
+
+<details>
+<summary>See the confirmed schedule at four weeks and $19,660</summary>
+
 ![Four weeks at $19,660 with 120 usable bench hours followed by 44 booth hours. All checks pass and $9,000 covers the $6,712 advance.](docs/seeded-yes.png)
+
+</details>
 
 ## Test a larger deposit
 
 The shop pays $7,536 for new materials on day 1 and $7,040 in wages on day 21. The client’s 30% deposit brings in $5,898. The balance arrives seven days after delivery, on day 35. Until then you need **$14,576 − $5,898 = $8,678**. Count only cash and committed credit left after other obligations.
 
 **Counteroffer** shows a trial. You decide whether to change the entries. At $6,575.99 you need $8,000.01. With $6,576 upfront, you advance exactly $8,000 and collect $13,084 on day 35. The estimated cost stays $16,707.20, including stock you already paid for and overhead at 18% of labour. [Follow every payment and test a late deposit](docs/console-deposit.md).
-
-![The proposed $6,576 day 0 deposit closes the $678 gap. The remaining $13,084 is due on day 35.](docs/deposit.png)
 
 ### Check funding again before lowering the price
 
