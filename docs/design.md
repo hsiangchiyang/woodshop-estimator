@@ -15,7 +15,7 @@ At $19,660 with 30% down and $8,000 available, the console passes its 15% margin
 
 ### Why share the financial rules?
 
-[Woodworking](../src/decision.ts) checks bench hours and finishing order. [Catering](../src/catering.ts#L122-L133) checks portions and kitchen capacity. Both supply [cost lines, obligations, delivery timing and check outcomes](../src/finance.ts#L5-L16). The financial calculation can therefore evaluate either trade without interpreting a board foot or a portion.
+[Woodworking](../src/decision.ts) checks bench hours and finishing order. [Catering](../src/catering.ts#L120-L133) checks portions and kitchen capacity. Both supply [cost lines, obligations, delivery timing and check outcomes](../src/finance.ts#L5-L16). The financial calculation can therefore evaluate either trade without interpreting a board foot or a portion.
 
 A new trade still needs its own inputs, operating rules and tests. The [financial rules test](../src/finance.test.ts#L4-L32) uses a fictional job with two unnamed operations. When both pass, $1.50 in available funds is enough and $1.49 fails. Leave one operation unconfirmed and even $1.50 yields **Needs review**.
 
