@@ -1,129 +1,131 @@
 # Can your shop afford to take this job?
 
-A customer offers **$19,660** for a walnut media console due in four weeks. You expect **$2,952.80 in profit**. Can you take 30% down and still make payroll?
+**Woodshop Estimator** is a browser-based decision-support tool that helps small businesses determine whether a proposed job is profitable, achievable and financially feasible before accepting it.
 
-**No.** In this fictional job, you pay suppliers on day 1 and the crew on day 21. The customer pays the balance on day 35. By payday you need $8,678 of your own money and have $8,000 available.
+A profitable order can still create a cash shortage when suppliers and staff must be paid before the customer settles the balance. Traditional profit calculations do not account for when money enters and leaves the business.
 
-**Ask for a $6,576 deposit when the customer accepts.** That moves $678 forward from the final payment and closes the gap without changing the price, deadline or profit.
+The application evaluates profit margins, operational capacity, delivery deadlines and payment schedules, then provides one of three decisions:
 
-Woodshop Estimator runs in your browser. Try a price and deadline, check the work against the hours you have, and see which terms you could negotiate before committing.
+- **Yes:** All required checks pass under the entered assumptions.
+- **No:** At least one required check fails.
+- **Needs review:** No known failure exists, but required information is missing.
 
-[Run locally](#run-the-app-and-checks) · [Try the negotiation](#try-the-negotiation) · [Compare five offers](#compare-five-offers) · [Follow the payments](docs/console-deposit.md) · [Explore the design](docs/design.md)
+When funding is the problem, the application evaluates alternative payment terms.
 
-![The counteroffer raises the deposit by $678 to $6,576. The shop advances a total of $8,000 by day 21 and collects $13,084 on day 35.](docs/deposit.png)
+[Portfolio walkthrough](https://www.hsiangyang.com/en/projects/woodshop-estimator) · [Run locally](#run-the-app-and-checks) · [Try the negotiation](#try-the-negotiation) · [Compare five offers](#compare-five-offers) · [Explore the design](docs/design.md)
+
+## Example: The walnut media console
+
+A customer offers **$19,660** for a fictional walnut media console, due in four weeks.
+
+- **Estimated cost:** $16,707.20.
+- **Estimated profit:** $2,952.80.
+- **Payment terms:** 30% deposit on acceptance, with the remaining balance paid seven days after delivery.
+- **Available funds:** $8,000.
+
+Despite meeting the target profit margin and confirmed delivery requirements, the job creates a **$678 funding shortfall** before the final payment arrives.
+
+| Day | Payment event | 30% deposit | $6,576 deposit |
+| --- | --- | ---: | ---: |
+| 0 | Customer pays deposit | $5,898 | $6,576 |
+| 1 | Materials payment ($7,536) | −$1,638 | −$960 |
+| 21 | Payroll ($7,040) | **−$8,678** | **−$8,000** |
+| 35 | Customer pays remaining balance | $5,084 | $5,084 |
+
+The figures show cumulative cash flow for this job, not the shop's bank balance or accounting profit. Previously purchased materials ($864 of walnut already on hand) and allocated overhead contribute to the estimated cost without creating additional payments in this example.
+
+<a id="test-a-larger-deposit"></a>
+
+### Finding a feasible counteroffer
+
+The shop must advance $8,678 ($7,536 + $7,040 − $5,898) before receiving the final payment. With only $8,000 available, the original order is financially infeasible.
+
+The application suggests increasing the upfront deposit from **$5,898 to $6,576**, reducing the remaining payment from $13,762 to $13,084.
+
+This eliminates the funding shortage without changing the selling price, delivery deadline or estimated profit.
+
+![Deposit counteroffer showing how an additional $678 upfront resolves the funding shortage without changing the total selling price.](docs/deposit.png)
+
+[Follow the detailed payment calculations](docs/console-deposit.md).
 
 ## Try the negotiation
 
-[Start the app](#run-the-app-and-checks). The sample opens on the customer’s first offer. Allow 60–90 seconds and enter amounts without commas or dollar signs.
+Start the application using the instructions below. The fictional woodworking example is preloaded. Enter monetary amounts without commas or currency symbols.
 
-1. **Check the deadline.** Start at **3 weeks** and **$15,000**. The decision is **No**. In **Job details**, change only **Delivery window** to **4 weeks**. Still **No**. You’d lose $1,707.20.
-2. **Raise the price.** Set **Client offer** to `19660`. The decision becomes **Needs review**. The shop has to confirm which hours it can use after the walnut arrives.
-3. **Confirm the work.** Under **Work after the walnut arrives**, enter **Usable bench hours** `120`, **Usable booth hours** `44`, then set **Bench before booth** to **Yes**. At 40% down with $9,000 available, the decision is **Yes**.
-4. **Find the gap.** Keep the offer. In **Payment terms**, set **Available funds** to `8000` and **Deposit percentage** to `30`. The decision returns to **No**. Compare **Price coverage** with **Job funding**. **Counteroffer** shows how to cover payroll and leaves your entries unchanged.
-5. **Test the minimum.** Change **Deposit type** to **Fixed amount**. Leave **Deposit day** at `0`. Try **Deposit amount** `6575.99` (**No**, a cent short), then `6576` (**Yes**).
+1. **Evaluate the original offer.** At three weeks and $15,000, the decision is **No** because the offer is below cost and the delivery requirements cannot be met.
+2. **Negotiate the price and deadline.** Change **Delivery window** to four weeks and **Client offer** to $19,660. The decision becomes **Needs review** until the available work hours are confirmed.
+3. **Confirm operational capacity.** Enter 120 usable bench hours and 44 usable booth hours after the walnut arrives, and set **Bench before booth** to **Yes**. With the sample's original 40% deposit and $9,000 available, the decision becomes **Yes**.
+4. **Evaluate revised payment terms.** Change the deposit to 30% and available funds to $8,000. The decision becomes **No**, and the counteroffer identifies the $678 funding shortage.
+5. **Test the counteroffer.** Change the deposit type to a fixed amount and enter $6,576, keeping the deposit on day 0. The decision becomes **Yes**. A deposit of $6,575.99 remains insufficient.
 
-Which check blocked the profitable order? [See how much the shop needs on payday](#test-a-larger-deposit).
-
-**Keyboard tip.** Use Tab, Shift+Tab and arrow keys. From the offer, Shift+Tab four times reaches usable bench hours. On a narrow screen, use **View decision** or press Tab to leave **Delivery window** before using Page Up. Page Up can change the selected deadline. Recheck the delivery window before reading the decision. **Check payment terms** jumps to the payment section.
+The counteroffer is a proposal. It does not modify the original estimate or commit the owner to an order.
 
 ## Compare five offers
 
-Start from the original sample with **40% down on day 0** and **$9,000 available**. Reloading restores these terms and discards unsaved edits.
+Using the same fictional job, a 40% upfront deposit on day 0 and $9,000 in available funds, the application evaluates different prices and delivery deadlines.
 
-Assume 120 usable bench hours followed by 27 usable booth hours for a three-week delivery or 44 for a four-week delivery. Each time you change the deadline, re-enter the hours and confirm the order. Changing only the price keeps that confirmation.
-
-| Delivery | Client offer | Decision | What matters |
+| Delivery | Client offer | Decision | Reason |
 | --- | ---: | --- | --- |
-| 3 weeks | $15,000 | **No** | You lose $1,707.20, lack five booth hours and miss delivery by a day. |
-| 3 weeks | $19,660 | **No** | The price meets the margin target. You still need five more booth hours and one more day. |
-| 4 weeks | $15,000 | **No** | The schedule works. The offer is still below cost. |
-| 4 weeks | $19,660 | **Yes** | The shop can cover the $6,712 needed by payday. |
-| 4 weeks | Leave blank | **Yes**, projected | Quote **$19,656** to meet the 15% margin floor. The shop needs $6,713.60 by payday. |
+| 3 weeks | $15,000 | **No** | Below cost and insufficient production time. |
+| 3 weeks | $19,660 | **No** | Profitable, but delivery requirements cannot be met. |
+| 4 weeks | $15,000 | **No** | Delivery is feasible, but the offer is below cost. |
+| 4 weeks | $19,660 | **Yes** | Profitability, capacity, delivery and funding checks all pass. |
+| 4 weeks | No offer entered | **Yes (projected)** | Suggested quote of $19,656 based on a 15% target profit margin. |
 
-## Why three weeks falls short
+For three-week delivery, assume 120 usable bench hours followed by 27 usable finishing booth hours. For four-week delivery, assume 120 bench hours followed by 44 booth hours. Reconfirm available working hours and their sequence whenever the delivery window changes.
 
-The finishing booth has 27 free hours and the job needs 32. A **board foot** (bf) is the volume of a board 12 inches square and 1 inch thick. You have 24 of 80 board feet of walnut. The other 56 take 12 days to arrive on supplier credit. Allow 10 more days to build and finish. Day 22 misses a three-week deadline by one day.
+### Why three weeks falls short
 
-Four weeks leave 16 days after arrival. Count only usable hours after the shipment, with 96 hours of bench work finished by day 21 and 32 booth hours afterward by day 28. Schedule edits clear confirmations. Check your bookings and reserve the time yourself.
+The materials take 12 days to arrive, and production requires another 10 days. The earliest completion is therefore day 22, one day beyond the three-week deadline. The finishing booth also has only 27 usable hours against the 32 required.
 
-<details>
-<summary>See the declined offer at three weeks and $15,000</summary>
-
-![Three weeks at $15,000. Funding is covered but the booth is five hours short, delivery is one day late and the offer loses $1,707.20.](docs/seeded-no.png)
-
-</details>
+Extending the deadline resolves the scheduling constraints once availability is confirmed, but it does not make an unprofitable offer profitable.
 
 <details>
-<summary>See the confirmed schedule at four weeks and $19,660</summary>
+<summary>View the declined and confirmed estimates</summary>
 
-![Four weeks at $19,660 with 120 usable bench hours followed by 44 booth hours. All checks pass and $9,000 covers the $6,712 advance.](docs/seeded-yes.png)
+**Declined — three weeks at $15,000**
+
+![Declined estimate showing insufficient finishing capacity, an unmet delivery deadline and a financial loss.](docs/seeded-no.png)
+
+**Confirmed — four weeks at $19,660**
+
+![Confirmed estimate showing that profitability, operational capacity, delivery timing and funding requirements are satisfied.](docs/seeded-yes.png)
 
 </details>
-
-## Test a larger deposit
-
-The shop pays $7,536 for new materials on day 1 and $7,040 in wages on day 21. The client’s 30% deposit brings in $5,898. The balance arrives seven days after delivery, on day 35. Until then you need **$14,576 − $5,898 = $8,678**. Count only cash and committed credit left after other obligations.
-
-**Counteroffer** shows a trial. You decide whether to change the entries. At $6,575.99 you need $8,000.01. With $6,576 upfront, you advance exactly $8,000 and collect $13,084 on day 35. The estimated cost stays $16,707.20, including stock you already paid for and overhead at 18% of labour. [Follow every payment and test a late deposit](docs/console-deposit.md).
 
 ### Check funding again before lowering the price
 
-Keep the confirmed schedule. Return **Deposit type** to **Percentage**, re-enter `40` and set **Available funds** to `6712`. Try each price. All meet the 15% margin floor. The smaller deposits leave less cash for wages.
+A lower selling price also reduces the upfront payment when the deposit is percentage-based.
 
-| Client offer | Day 0 deposit | Cash needed on day 21 | Decision |
-| --- | ---: | ---: | --- |
-| $19,660 | $7,864 | $6,712 | Yes |
-| $19,655.53 minimum | $7,862.21 | $6,713.79 | No, $1.79 short |
-| $19,656 or blank for the projected quote | $7,862.40 | $6,713.60 | No, $1.60 short |
+With a 40% deposit, the $19,660 offer requires $6,712 in available funds. Reducing the price to $19,656 increases the funding requirement to $6,713.60, even though the offer still meets the target margin.
 
-Try $6,713.60 available. The quote passes. The minimum still falls short by $0.19. [See the price and cash checks](tests/cash.browser.ts#L481-L516).
+This demonstrates why profitability and cash-flow feasibility must be assessed together.
 
-## What needs checking?
+## Engineering highlights
 
-- **No** means a known failure. Otherwise missing facts give **Needs review**. Try clearing **Available funds**. A blank means unknown and zero means none. A missing payment day for a bill leaves the timeline incomplete. Use payment dates, even if the invoice arrives earlier.
-- **Yes** depends on your inputs. The app cannot reserve stock, verify funds, guarantee delivery or accept the order.
-- **Invalid edit.** With both previews on, try `24.0001` in **Walnut on hand**. Your entry stays visible with a 0.001 board foot step error. Restore `24`, then clear **Import lead time**. The field stays blank and asks for whole days. Restore `12`. Each error hides the decision and both previews and disables helper actions until corrected. Recheck dates and usable hours after schedule changes.
+- **Deterministic decision engine.** Evaluates profitability, operational capacity, delivery timing and cash availability using transparent business rules. Distinguishes confirmed failures, missing information and invalid inputs.
+- **Cash-flow-aware negotiation.** Separates accounting costs from actual payments and evaluates alternative deposit terms without modifying the current estimate.
+- **Reusable financial architecture.** Woodworking and catering demonstrate how different industry-specific operational rules can share the same financial decision engine.
+- **Historical cost comparison.** Compares estimated and actual costs for completed jobs. With at least five eligible comparable jobs, the application uses up to ten recent comparisons to calculate a separate planning quote. This does not predict future costs, use machine learning or alter the current decision.
+- **Minimal-disclosure local helper.** An optional browser-local simulation (no external AI or LLM service) previews only fixed trade topics or yes/no check results and requires explicit per-action approval.
+- **Reliability and local data storage.** Uses integer-cent monetary calculations, explicit rounding rules and **305 Vitest unit tests + 147 Playwright browser tests** (running on Node.js 24 in CI). Calculations run locally in the browser, and owners can explicitly save estimates and settings on their device.
 
-## Try the optional helper
-
-Reload the sample. Both previews start off. Everything here runs in the browser. Customer notes stay on the form and clear on reload.
-
-1. Turn on **Preview trade topics**. In **Demo request**, choose **Boxed lunches for 24**. The preview contains only `["food"]`. Choose **Suggest a trade** and cancel. Try again and **Approve once**. The simulation suggests catering. Choose **Keep current estimate** to leave the console open.
-2. Turn on **Preview check outcomes**. Choose **Explain checks**, inspect the true or false values and **Approve once**. For example, `marginMet` is false on the original offer. An unknown check has a false known flag and omits its result. No names, amounts, dates or notes enter either preview.
-3. Inspect **Local activity** for each approved attempt, its time, purpose, input and result status. Cancellation adds nothing. Reload clears activity and resets both permissions. Each action needs fresh approval.
-
-A topic can reveal the trade. Only fixed examples supply topics. Try **Buffet table** and skip the clarification, or **Plumbing repair** for an unsupported request. Choose the trade yourself if the simulation cannot help. It cannot interpret a real enquiry or contact a client.
-
-## Check a catering order
-
-Choose **Switch to catering** and confirm replacement of the current form. Cancel to keep your edits. Applying a suggestion also requires a separate decision. Catering opens a fresh **60-portion** buffet regardless of the example count.
-
-At $1,000 the buffet costs $834 and earns $166. A fixed $400 deposit and $380 available cover ingredients and payroll. Lower **Service capacity** to `59` for **No**. Check portions, usable kitchen hours after ingredients arrive and preparation before the event. Both trades use the same margin and cash rules.
-
-## Compare completed jobs on this device
-
-- Under **Save on this device**, choose **Save shop settings** or **Save estimate** explicitly. Each estimate keeps its own shop snapshot. Reopen it to see the historical result. Check current stock, usable hours, order of work and funds again before relying on a new decision.
-- Choose **Record actual costs** on a saved estimate. Enter the completion date, whether scope changed and the actual cost lines. Save with **Save actual costs**. A blank is missing. Zero is an amount. An overrun is actual cost minus original cost.
-- **Recent comparable jobs** needs five qualifying jobs and uses up to ten, most recently completed first. Compare the same trade, template and formula versions with complete costs, unchanged scope, a valid completion date through today and a positive, fully priced original.
-- Four qualifying consoles plus a **provisional** original still count as four. If the imported walnut charge was unconfirmed, recording the actual bill later leaves that original uncertain. [Try the fifth job](docs/design.md#which-jobs-count).
-- With enough history, **Show planning quote** applies the same margin floor to a separate adjusted cost. The working decision and cash flow stay intact. Check which bills and dates would change. Past costs cannot predict the next job.
-
-After confirming a deletion, stay on the page until it finishes. For an individual deletion, wait for **Deleted on this device**. Deleting an estimate removes its row and linked actual costs. Deleting settings removes the settings row but leaves snapshots in saved estimates. **Delete actual costs** keeps the estimate and restores **Record actual costs**.
-
-**Clear all saved data** removes all saved settings, estimates and actual costs. Wait for **Saved data cleared** and check that both lists are empty. If a deletion is interrupted, check both lists even if you see no warning. Retry only if the data you meant to delete is still there.
-
-Anyone using the same browser profile can see saved figures. Scripts on the same origin can reach storage even at different URL paths. Use fictional data on an isolated origin. Keep the same profile, scheme, host and port to reopen saves. Clearing browser data can erase them. There is no sync or backup. If storage fails, continue without saving. Saves exclude customer notes, demo selections, permissions and helper history.
+The application provides decision support based on the supplied information. It does not independently verify funds, reserve resources or guarantee delivery. Saved data remains local to the browser profile, without cloud synchronization or backup.
 
 ## Run the app and checks
 
-Install Node.js 24. In the project folder run
+Install Node.js 24, then run the following commands from the project directory:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address printed in the terminal. [Try the negotiation](#try-the-negotiation). Once loaded, the estimate works offline. Stop the server with Ctrl+C before running the checks.
+Open the local address displayed in the terminal. Once loaded, the application can perform calculations offline.
+
+### Automated tests and build
+
+Stop the development server with `Ctrl+C` before running the following checks:
 
 ```sh
 npm test
@@ -132,9 +134,16 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm run build` checks types and writes static files to `dist/` with relative asset paths. Keep `dist/THIRD-PARTY-NOTICES.txt` with the distributed files.
+The project uses React, TypeScript, Vite, Vitest and Playwright.
 
-Install Chromium once or skip the install step and set `BROWSER_EXECUTABLE` to an existing Chromium executable. The browser tests use local port 3000. See the [design and calculations](docs/design.md) for the rules, counterexamples and tests.
+The production build checks TypeScript types and generates static files in `dist/`. Keep `dist/THIRD-PARTY-NOTICES.txt` with distributed files.
+
+An existing Chromium installation can be configured using `BROWSER_EXECUTABLE` instead of downloading another browser. Browser tests use local port 3000.
+
+## Further technical documentation
+
+- [Deposit case study](docs/console-deposit.md) — detailed payment calculations, funding boundaries and alternative deposit scenarios.
+- [Design and calculations](docs/design.md) — architecture, decision rules, financial calculations, trade-specific requirements, local storage, historical comparisons and optional assistance experiments.
 
 ## Project use
 
